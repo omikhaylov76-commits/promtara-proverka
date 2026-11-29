@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Промтара — проверка сайта</title>
+<style>
+  :root { --ink: #111; --ink-2: #5e5e5e; --hair: #dfdfdf; --tile: #f5f5f5; --signal: #ffdb00; --r: 8px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--ink-2); }
+  .sheet { background: #fff; border-radius: var(--r); box-shadow: 0 1px 2px rgba(17,17,17,.08), 0 2px 8px rgba(17,17,17,.08); padding: 16px; }
+  .note { border-top: 4px solid var(--signal); }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 500; font-size: 14px; }
+  ul.check { list-style: none; margin: 0; padding: 0; }
+  ul.check li { border-bottom: 1px solid var(--hair); }
+  ul.check li:last-child { border-bottom: 0; }
+  ul.check label { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 12px 0; cursor: pointer; }
+  ul.check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); }
+  ul.check small { display: block; color: var(--ink-2); font-size: 14px; }
+  ul.check input:checked + span { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-2); }
+  .done { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--hair); padding: 8px 0; } td { border: 0; padding: 2px 0; } td::before { content: attr(data-l) ": "; color: var(--ink-2); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Проверка сайта Промтара</h1>
+  <p class="lead">Спасибо, что помогаете! Нужно сделать пару пробных заказов и рассказать, что было непонятно или неудобно.</p>
+
+  <div class="sheet note">
+    <p><b>Сайт:</b> <a href="https://site-staging-c941.up.railway.app">https://site-staging-c941.up.railway.app</a></p>
+    <p>Сайт тестовый: заказы не выполняются, товар не приедет.</p>
+    <p><b>Почту в заказе указывайте настоящую</b> — на неё придут письма о заказе.</p>
+    <p style="margin:0"><b>Счёт не оплачивайте.</b> Если случайно оплатили — напишите, деньги вернём.</p>
+  </div>
+
+  <h2>Кто какой заказ делает</h2>
+  <div class="sheet">
+    <table>
+      <thead><tr><th>Кто</th><th>Устройство</th><th>Доставка</th><th>Покупатель</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Кто">Первый</td><td data-l="Устройство">телефон</td><td data-l="Доставка">Новая Почта, отделение</td><td data-l="Покупатель">физлицо</td></tr>
+        <tr><td data-l="Кто">Первый</td><td data-l="Устройство">компьютер</td><td data-l="Доставка">самовывоз со склада</td><td data-l="Покупатель">ФОП</td></tr>
+        <tr><td data-l="Кто">Второй</td><td data-l="Устройство">компьютер</td><td data-l="Доставка">Новая Почта, курьер</td><td data-l="Покупатель">компания (ЕДРПОУ)</td></tr>
+        <tr><td data-l="Кто">Второй</td><td data-l="Устройство">телефон</td><td data-l="Доставка">попутным грузом</td><td data-l="Покупатель">компания</td></tr>
+        <tr><td data-l="Кто">Третий</td><td data-l="Устройство">телефон</td><td data-l="Доставка">Новая Почта, отделение</td><td data-l="Покупатель">ФОП</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Что проверить</h2>
+  <div class="sheet">
+    <ul class="check" data-store="promtara-znakomi-v1">
+      <li><label><input type="checkbox"><span>Найти ящик в каталоге и через поиск <small>например, «600×400»; открыть товар, выбрать цвет, положить в корзину</small></span></label></li>
+      <li><label><input type="checkbox"><span>В корзине применить купон <small>«Маю промокод» → ZNAIOMI10 — скидка 10 % (в первом заказе)</small></span></label></li>
+      <li><label><input type="checkbox"><span>Посчитать доставку в калькуляторе <small>для своего города; открыть «Як поїде замовлення»</small></span></label></li>
+      <li><label><input type="checkbox"><span>Оформить заказ до кнопки «Замовити» <small>своим способом доставки и своим видом покупателя — по таблице выше</small></span></label></li>
+      <li><label><input type="checkbox"><span>Посмотреть страницу заказа и письмо на почте <small>войти в кабинет кнопкой «Відкрити в кабінеті» из письма</small></span></label></li>
+      <li><label><input type="checkbox"><span>На странице заказа нажать «Змінити спосіб доставки» <small>выбрать другой способ</small></span></label></li>
+      <li><label><input type="checkbox"><span>В кабинете посмотреть «Замовлення», «Знижки», свои данные <small>после того как заказ отметят оплаченным, в «Знижки» появится купон 10 % — второй заказ сделайте с ним</small></span></label></li>
+      <li><label><input type="checkbox"><span>Попробовать неудобные случаи <small>сумма меньше минимума; товар, которого нет; поиск без результата («ящик для яблук»); несуществующая страница</small></span></label></li>
+    </ul>
+    <p class="done" id="done"></p>
+  </div>
+
+  <h2>Что прислать</h2>
+  <div class="sheet">
+    <p>По каждому замечанию:</p>
+    <ul style="margin:0;padding-left:20px">
+      <li>снимок экрана;</li>
+      <li>что делали и что ожидали увидеть;</li>
+      <li>телефон или компьютер и браузер (Safari, Chrome…).</li>
+    </ul>
+    <p style="margin:12px 0 0">Всё непонятное, неудобное или странное — тоже присылайте, даже мелочи.</p>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('ul.check').forEach((ul) => {
+    const store = ul.dataset.store, boxes = [...ul.querySelectorAll('input')]
+    let saved = []; try { saved = JSON.parse(localStorage.getItem(store) || '[]') } catch (e) {}
+    const count = () => { const n = boxes.filter((b) => b.checked).length; document.getElementById('done').textContent = `Отмечено: ${n} из ${boxes.length}` }
+    boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener('change', () => { (() => { try { localStorage.setItem(store, JSON.stringify(boxes.map((x) => x.checked))) } catch (e) {} })(); count() }) })
+    count()
+  })
+</script>
+</body>
+</html>
