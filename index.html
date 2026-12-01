@@ -14,7 +14,8 @@
   p { margin: 0 0 12px; }
   .lead { color: var(--ink-2); }
   .sheet { background: #fff; border-radius: var(--r); box-shadow: 0 1px 2px rgba(17,17,17,.08), 0 2px 8px rgba(17,17,17,.08); padding: 16px; }
-  .note { border-top: 4px solid var(--signal); }
+  .note { position: relative; }
+  .note::before { content: ""; position: absolute; left: 16px; top: 0; width: 36px; height: 4px; background: var(--signal); }
   a { color: var(--ink); text-underline-offset: 3px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
